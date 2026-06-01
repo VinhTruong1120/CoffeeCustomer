@@ -1,0 +1,151 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. Nền tổng thể (Giống trang Đăng ký) --- */
+        .auth-wrapper {
+            background-color: #f4f1ea; /* Màu kem nền */
+            min-height: 80vh; /* Chiều cao tối thiểu */
+            display: flex;
+            align-items: center; /* Căn giữa dọc */
+            justify-content: center; /* Căn giữa ngang */
+            padding: 40px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- 2. Thẻ Card (Khung chứa) --- */
+        .auth-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 450px; /* Login thường nhỏ hơn Đăng ký chút xíu cho gọn */
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #6f4e37; /* Viền trên màu cà phê */
+        }
+
+        /* --- 3. Tiêu đề --- */
+        .auth-title {
+            color: #6f4e37;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            font-size: 1.8rem;
+        }
+
+        /* --- 4. Inputs --- */
+        .form-label {
+            font-weight: 600;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 20px; /* Khoảng cách thoáng hơn */
+            background-color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                border-color: #6f4e37;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.1);
+            }
+
+        /* --- 5. Nút bấm (Style Coffee) --- */
+        .btn-coffee {
+            background-color: #6f4e37;
+            color: white;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+            .btn-coffee:hover {
+                background-color: #5a3e2b;
+                color: #fff;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            }
+
+        /* --- 6. Link Footer --- */
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .auth-link {
+            color: #6f4e37;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+            .auth-link:hover {
+                text-decoration: underline;
+                color: #c0392b; /* Màu đỏ nhấn khi hover */
+            }
+
+        /* Style cho Alert Error */
+        .alert-custom {
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h3 class="auth-title">Đăng nhập</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center alert-custom" role="alert">
+                <i class="fa fa-exclamation-circle"></i> @ViewBag.Error
+            </div>
+        }
+
+        @using (Html.BeginForm("LoginSubmit", "User", FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label for="loginUser" class="form-label">Tên đăng nhập / Email</label>
+                <input type="text" name="UserName" class="form-control" id="loginUser" required placeholder="Nhập email hoặc tên đăng nhập...">
+            </div>
+
+            <div class="mb-3">
+                <label for="loginPassword" class="form-label">Mật khẩu</label>
+                <input type="password" name="Password" class="form-control" id="loginPassword" required placeholder="Nhập mật khẩu...">
+            </div>
+
+            <button type="submit" class="btn-coffee">ĐĂNG NHẬP</button>
+
+            <div class="auth-footer">
+                Chưa có tài khoản?
+                <a href="@Url.Action("Register", "User")" class="auth-link">Đăng ký ngay</a>
+            </div>
+        }
+    </div>
+</div>

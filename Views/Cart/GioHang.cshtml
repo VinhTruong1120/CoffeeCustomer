@@ -1,0 +1,182 @@
+@model Ban_Caffee.Models.Cart
+
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="cart-container">
+    <h1 class="cart-title">
+        <i class="bi bi-bag-heart-fill me-2"></i>Giỏ hàng của bạn
+    </h1>
+
+    @if (Model != null && Model.Items.Count > 0)
+    {
+        <div class="cart-layout">
+            @* ================= CỘT TRÁI: DANH SÁCH SẢN PHẨM ================= *@
+            <div class="cart-left">
+                <div class="cart-items">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="cart-item">
+                            @* 1. Nút Xóa (X) *@
+                            <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductId })" 
+                               class="remove-item" 
+                               title="Xóa món này"
+                               onclick="return confirm('Bạn muốn bỏ món này ra khỏi giỏ?');">
+                                <i class="bi bi-x-lg"></i>
+                            </a>
+
+                            @* 2. Ảnh sản phẩm *@
+                            <img src="@item.Img" alt="@item.ProductName" class="product-image" onerror="this.src='https://via.placeholder.com/80?text=Coffee'">
+
+                            @* 3. Tên & Size *@
+                            <div class="product-details">
+                                <h5 class="product-name">@item.ProductName</h5>
+                                <small class="text-muted">Size: Tiêu chuẩn</small>
+                            </div>
+
+                            @* 4. Giá tiền *@
+                            <div class="product-price">
+                                @item.Price.ToString("n0")₫
+                            </div>
+
+                            @* 5. Bộ chỉnh số lượng (+ -) *@
+                            <div class="quantity-selector">
+                                <form action="@Url.Action("UpdateQuantity", "Cart")" method="post">
+                                    <input type="hidden" name="id" value="@item.ProductId" />
+                                    
+                                    <button type="submit" name="quantity" value="@(item.Quantity - 1)" class="quantity-btn">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    
+                                    <input type="text" value="@item.Quantity" class="quantity-input" readonly>
+                                    
+                                    <button type="submit" name="quantity" value="@(item.Quantity + 1)" class="quantity-btn">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @* Ghi chú đơn hàng *@
+                <div class="order-notes">
+                    <label for="notes"><i class="bi bi-pencil-square me-2"></i>Ghi chú cho quán</label>
+                    <textarea id="notes" rows="3" placeholder="Ví dụ: Ít ngọt, nhiều đá, giao lên lầu 2..."></textarea>
+                </div>
+            </div>
+
+            @* ================= CỘT PHẢI: TỔNG KẾT & THANH TOÁN ================= *@
+            <div class="cart-right">
+                <div class="order-summary">
+                    
+                    @* Hẹn giờ *@
+                    <div class="schedule-section">
+                        <h4><i class="bi bi-clock me-2"></i>Thời gian nhận hàng</h4>
+                        <div class="schedule-inputs">
+                            <div class="mb-2">
+                                <label>Ngày nhận</label>
+                                <input type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                            </div>
+                            <div>
+                                <label>Khung giờ</label>
+                                <select class="form-select">
+                                    <option>Giao ngay (Khoảng 30p)</option>
+                                    <option>08:00 - 09:00</option>
+                                    <option>09:00 - 10:00</option>
+                                    <option>10:00 - 11:00</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* Xuất hóa đơn *@
+                    <div class="vat-option">
+                        <input type="checkbox" id="vat-invoice">
+                        <label for="vat-invoice">Xuất hóa đơn đỏ (VAT)</label>
+                    </div>
+
+                    @* Tổng tiền *@
+                    <div class="total-section border-top pt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold text-muted">Tạm tính:</span>
+                            <span class="fw-bold">@Model.TotalMoney().ToString("n0")₫</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4>TỔNG CỘNG</h4>
+                            <p class="total-price">@Model.TotalMoney().ToString("n0")₫</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="vat-note">(Đã bao gồm VAT)</span>
+                        </div>
+                    </div>
+
+                    @* Nút thanh toán *@
+                    <a href="@Url.Action("Checkout", "Order")" class="checkout-button w-100 d-block text-center text-decoration-none mt-4">
+                        TIẾN HÀNH ĐẶT HÀNG <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        @* ================= TRẠNG THÁI GIỎ HÀNG TRỐNG ================= *@
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="bi bi-cup-hot display-1 text-muted" style="opacity: 0.5"></i>
+            </div>
+            <h3 class="fw-bold text-coffee">Chưa có món nào trong giỏ!</h3>
+            <p class="text-muted mb-4">Bạn vẫn chưa chọn được món nước yêu thích sao?</p>
+            <a href="/" class="btn btn-coffee rounded-pill px-5 py-2 text-decoration-none">
+                <i class="bi bi-cart-plus me-2"></i>Xem Menu ngay
+            </a>
+        </div>
+    }
+</div>
+
+@* ================= SẢN PHẨM GỢI Ý (Đã chỉnh lại Grid Responsive) ================= *@
+<div class="row mt-5 px-3">
+    <div class="col-12 border-top pt-4 mb-4">
+        <h3 class="fw-bold text-coffee">Có thể bạn sẽ thích</h3>
+    </div>
+    
+    @{
+    var relatedProducts = ViewBag.RelatedProducts as List<Ban_Caffee.Models.Product>;
+    }
+    @* Loop sản phẩm gợi ý (Giả lập) *@
+    @if (relatedProducts != null && relatedProducts.Count > 0)
+    {
+        @foreach(var item in relatedProducts)
+        {
+            @* --- VÒNG LẶP PHẢI BAO TRÙM CẢ CỘT (COL) --- *@
+            <div class="col-6 col-md-3 mb-4">
+                <div class="product-card h-100">
+                    
+                    @* 1. Ảnh sản phẩm (Lấy từ item.Img) *@
+                    <div class="card-image-container">
+                        <img src="@item.Img" alt="@item.ProductName" onerror="this.src='/images/default.jpg'">
+                    </div>
+
+                    @* 2. Thông tin (Lấy từ item) *@
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="product-name" title="@item.ProductName">@item.ProductName</h6>
+                        
+                        <div class="card-footer mt-auto bg-transparent border-0 p-0">
+                            @* Giá tiền *@
+                            <span class="product-price text-danger">@item.Price.ToString("n0")₫</span>
+                            
+                            @* Nút thêm (Gắn ID động) *@
+                            <a href="@Url.Action("AddToCart", "Cart", new { id = item.ProductId })" class="add-btn shadow-sm text-decoration-none">
+                                <i class="bi bi-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+    }
+   
+</div>

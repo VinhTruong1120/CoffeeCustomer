@@ -1,0 +1,757 @@
+/* =======================================================
+   1. BẢNG MÀU CHUNG & CẤU HÌNH CƠ BẢN
+   ======================================================= */
+:root {
+    /* Bảng màu Coffee */
+    --coffee-primary: #6f4e37;   /* Nâu chủ đạo */
+    --coffee-dark: #3e2723;      /* Nâu đậm (Espresso) */
+    --coffee-light: #efebe9;     /* Nền kem nhạt (Thay vì xám lạnh) */
+    --coffee-accent: #d7ccc8;    /* Màu viền/nền phụ */
+    
+    /* Màu chức năng */
+    --text-color: #4e342e;       /* Chữ nâu đen (Dễ đọc hơn đen tuyền) */
+    --white: #ffffff;
+    --accent-red: #c0392b;       /* Màu đỏ (Badge, Giá, Sale) */
+    
+    /* Cấu hình hiệu ứng (Quan trọng: Chỉnh tốc độ tại đây) */
+    --trans-speed: 0.5s;         /* Tốc độ chậm lại (0.5 giây) */
+    --trans-curve: cubic-bezier(0.25, 0.8, 0.25, 1); /* Đường cong chuyển động mượt */
+    --shadow-soft: 0 5px 15px rgba(111, 78, 55, 0.1); /* Bóng nâu nhẹ */
+    --shadow-hover: 0 15px 30px rgba(111, 78, 55, 0.2); /* Bóng nâu đậm khi hover */
+}
+
+body {
+    background-color: var(--coffee-light); /* Đổi sang màu kem cho ấm áp */
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* =======================================================
+   2. NAV & LOGO (Hiện đại hơn)
+   ======================================================= */
+.navbar {
+    background: linear-gradient(135deg, var(--coffee-primary), var(--coffee-dark)); /* Gradient nhẹ */
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px; /* Tăng khoảng cách cho thoáng */
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 20px rgba(62, 39, 35, 0.3);
+    position: sticky; /* Ghim menu khi cuộn trang */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.logo img { 
+    height: 50px; 
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.logo span {
+    font-family: "Brush Script MT", cursive;
+    font-size: 2.2rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* =======================================================
+   3. THANH TÌM KIẾM (SEARCH BAR)
+   ======================================================= */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--white);
+    border-radius: 50px;
+    padding: 5px;
+    width: 450px; /* Rộng hơn xíu */
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    transition: box-shadow var(--trans-speed) var(--trans-curve);
+}
+
+/* Hiệu ứng khi bấm vào ô tìm kiếm */
+.search-bar:focus-within {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3), 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.search-bar button {
+    background-color: var(--coffee-dark);
+    color: var(--white);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-right: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--trans-speed) var(--trans-curve);
+}
+
+.search-bar button:hover {
+    background-color: var(--coffee-primary);
+    transform: scale(1.1); /* Phóng to nhẹ thay vì xoay */
+}
+
+/* =======================================================
+   4. HEADER ICONS (Giỏ hàng & User)
+   ======================================================= */
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-button, .dropbtn {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.15); /* Glassmorphism nhẹ */
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    cursor: pointer;
+    text-decoration: none;
+    /* Hiệu ứng chuyển động */
+    transition: all var(--trans-speed) var(--trans-curve);
+}
+
+.cart-button:hover, .dropbtn:hover {
+    background-color: var(--white);
+    color: var(--coffee-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.cart-button i, .dropbtn i { font-size: 1.4rem; }
+
+/* Badge số lượng */
+.cart-button .badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--accent-red);
+    color: var(--white);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--coffee-primary);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Dropdown Menu - Làm đẹp hơn */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 60px; /* Cách xa header xíu */
+    background-color: var(--white);
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(62, 39, 35, 0.15);
+    border-radius: 12px;
+    z-index: 1000;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+    /* Animation mượt */
+    animation: fadeIn var(--trans-speed) forwards; 
+}
+
+.dropdown:hover .dropdown-content { display: block; }
+
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    transition: background 0.3s;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+    /* Bo tròn 2 góc trên của link ĐẦU TIÊN để khớp với khung */
+    .dropdown-content a:first-child {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+    /* Bo tròn 2 góc dưới của link CUỐI CÙNG để khớp với khung */
+    .dropdown-content a:last-child {
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+        /* Đảm bảo không có viền dưới ở cái cuối cùng */
+        border-bottom: none;
+    }
+/* =======================================================
+   CHỈNH SỬA DROPDOWN MENU (FIX LỖI TẮT NHANH)
+   ======================================================= */
+
+/* Container của nút icon user (Cần position relative để neo menu con) */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+
+
+    visibility: hidden; /* Ẩn về mặt hiển thị */
+    opacity: 0;
+
+    position: absolute;
+    right: 0;
+    top: 70px;
+
+    background-color: var(--white);
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(62, 39, 35, 0.15);
+    border-radius: 12px;
+    z-index: 1000;
+    overflow: visible; 
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    transition-delay: 5s; 
+}
+
+    .dropdown-content::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 0;
+        width: 100%;
+        height: 20px;
+        background: transparent;
+        display: block;
+    }
+
+/* --- TRẠNG THÁI KHI HOVER --- */
+.dropdown:hover .dropdown-content {
+
+    visibility: visible;
+    opacity: 1;
+    top: 60px;
+    transition-delay: 0s;
+}
+/* =======================================================
+   5. SIDEBAR (DANH MỤC)
+   ======================================================= */
+/* ===== SIDEBAR DANH MỤC GẮN CỨNG ===== */
+@media (min-width: 992px) {
+    .sidebar {
+        position: sticky;
+        top: 90px; /* chiều cao header */
+        height: calc(100vh - 90px);
+        overflow-y: auto;
+        background: #fff;
+        border-right: 1px solid #e5e5e5;
+        padding: 15px;
+    }
+}
+/* Chỉ dính trên màn hình máy tính (lớn hơn 992px) */
+@media (min-width: 992px) {
+    .sidebar-sticky
+
+{
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 100px; /* Cách mép trên 100px để không bị Header che */
+    z-index: 99;
+    align-self: start; /* Ngăn menu bị kéo giãn chiều cao */
+}
+
+}
+
+
+.sidebar h3 {
+    font-family: 'Playfair Display', serif; /* Font sang trọng cho tiêu đề */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--coffee-primary);
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.sidebar h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--coffee-dark);
+    border-radius: 3px;
+}
+
+/* Accordion Style */
+.sidebar .accordion-button {
+    color: var(--text-color);
+    font-weight: 600;
+    padding: 15px;
+    background-color: transparent;
+}
+.sidebar .accordion-button:not(.collapsed) {
+    background-color: rgba(111, 78, 55, 0.1); /* Nền nâu nhạt khi mở */
+    color: var(--coffee-primary);
+    box-shadow: none;
+}
+.sidebar .accordion-button:focus { box-shadow: none; }
+
+.sidebar .list-group-item {
+    border: none;
+    padding: 10px 15px 10px 30px;
+    font-size: 0.95rem;
+    color: #666;
+    /* Transition chậm lại */
+    transition: all var(--trans-speed) var(--trans-curve); 
+    border-left: 3px solid transparent;
+}
+
+.sidebar .list-group-item:hover {
+    background-color: #faf5f2;
+    color: var(--coffee-primary);
+    padding-left: 35px;
+    border-left: 3px solid var(--coffee-primary); /* Chỉ hiện viền trái thay vì tô màu cả nền */
+    font-weight: 500;
+}
+
+/* =======================================================
+   6. CARD SẢN PHẨM (Phần quan trọng nhất)
+   ======================================================= */
+.card_ho {
+    border: none;
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    height: 100%;
+    /* Transition chậm và mượt cho toàn bộ card */
+    transition: all var(--trans-speed) var(--trans-curve);
+    position: relative;
+    top: 0;
+}
+
+/* Khi hover vào card */
+.card_ho:hover {
+    transform: translateY(-10px); /* Bay lên 10px */
+    box-shadow: var(--shadow-hover);
+}
+
+.card_ho .card-img-top {
+    height: 240px; /* Cao hơn xíu để nhìn ảnh rõ */
+    width: 100%;
+    object-fit: cover;
+    /* Transition cho ảnh */
+    transition: transform 0.8s var(--trans-curve); /* Ảnh zoom chậm hơn card một chút */
+}
+
+.card_ho:hover .card-img-top {
+    transform: scale(1.08); /* Phóng to nhẹ nhàng */
+}
+
+.card-body {
+    padding: 20px;
+    text-align: center;
+    background-color: var(--white);
+    position: relative; /* Để nằm đè lên ảnh nếu cần */
+    z-index: 1;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn 2 dòng */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 42px;
+}
+
+/* Giá tiền nổi bật */
+.text-danger {
+    color: var(--accent-red) !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* =======================================================
+   7. BUTTONS (NÚT BẤM)
+   ======================================================= */
+.btn-coffee {
+    background: linear-gradient(45deg, var(--coffee-primary), var(--coffee-dark));
+    color: var(--white);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    width: 100%;
+    transition: all var(--trans-speed) var(--trans-curve);
+    box-shadow: 0 4px 10px rgba(111, 78, 55, 0.3);
+}
+
+.btn-coffee:hover {
+    background: linear-gradient(45deg, var(--coffee-dark), var(--coffee-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(111, 78, 55, 0.4);
+    color: var(--white);
+}
+
+/* Nút phụ (Xem chi tiết) */
+.btn-Them {
+    background-color: transparent;
+    color: var(--coffee-primary);
+    border: 2px solid var(--coffee-primary);
+    border-radius: 30px;
+    padding: 8px 25px;
+    font-weight: 600;
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    transition: all var(--trans-speed) var(--trans-curve);
+}
+
+.btn-Them:hover {
+    background-color: var(--coffee-primary);
+    color: var(--white);
+    border-color: var(--coffee-primary);
+}
+
+/* =======================================================
+   8. CHATBOT & UTILS
+   ======================================================= */
+.coffee-chatbot-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, var(--coffee-primary), var(--accent-red));
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 5px 20px rgba(192, 57, 43, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: all var(--trans-speed) var(--trans-curve);
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+.coffee-chatbot-button:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 10px 30px rgba(192, 57, 43, 0.6);
+}
+
+.coffee-chatbot-button i, .coffee-chatbot-button svg {
+    font-size: 30px;
+    color: white;
+}
+
+/* Animation Fade In cho Dropdown */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Class hỗ trợ text màu nâu */
+.text-coffee { color: var(--coffee-primary) !important; }
+/* --- DUAL RANGE SLIDER CSS --- */
+.range-slider {
+    height: 5px;
+    position: relative;
+    background-color: #e1e1e1;
+    border-radius: 5px;
+}
+
+.range-selected {
+    height: 100%;
+    left: 0%; /* JS sẽ chỉnh cái này */
+    right: 0%; /* JS sẽ chỉnh cái này */
+    position: absolute;
+    border-radius: 5px;
+    background-color: var(--coffee-primary);
+}
+
+.range-input {
+    position: relative;
+}
+
+    .range-input input {
+        position: absolute;
+        width: 100%;
+        height: 5px;
+        top: -7px;
+        background: none;
+        pointer-events: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+    }
+
+        /* Kiểu dáng cục nắm kéo (Thumb) */
+        .range-input input::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            border: 3px solid var(--coffee-primary);
+            background-color: #fff;
+            pointer-events: auto;
+            -webkit-appearance: none;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .range-input input::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border: 3px solid var(--coffee-primary);
+            border-radius: 50%;
+            background-color: #fff;
+            pointer-events: auto;
+            -moz-appearance: none;
+            cursor: pointer;
+        }
+/* CSS Responsive cho thanh tìm kiếm */
+.search-container {
+    width: 100%; /* Mobile: Full width */
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+@media (min-width: 992px) { /* Desktop */
+    .search-container {
+        width: 300px;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+/* Chỉnh lại sidebar trên mobile cho gọn */
+@media (max-width: 991px) {
+    .sidebar {
+        margin-bottom: 20px;
+    }
+}
+
+/* --- NÚT TRÒN NỔI (FAB) --- */
+.coffee-chatbot-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #6f4e37, #8d6e63); /* Màu cà phê gradient */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(111, 78, 55, 0.4);
+    z-index: 99999; /* Đè lên mọi thứ */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+}
+
+.coffee-chatbot-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(111, 78, 55, 0.6);
+    color: white;
+}
+
+/* --- KHUNG CHAT (CONTAINER) --- */
+.chat-container {
+    display: none; /* Mặc định ẩn, JS sẽ bật lên flex */
+    flex-direction: column;
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    height: 480px;
+    background: #fff;
+    border-radius: 18px; /* Bo góc tròn trịa kiểu iOS */
+    box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+    z-index: 99999;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Hiệu ứng trồi lên khi mở */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- HEADER --- */
+.chat-header {
+    background: #6f4e37;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.bot-avatar-circle {
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bot-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.close-chat {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.8);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-chat:hover { color: white; }
+
+/* --- BODY (VÙNG TIN NHẮN) --- */
+.chat-body {
+    flex: 1;
+    background-color: #f5f5f5; /* Màu nền xám nhẹ của Messenger */
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Thanh cuộn đẹp hơn */
+.chat-body::-webkit-scrollbar { width: 6px; }
+.chat-body::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,0.2); border-radius: 3px; }
+
+/* --- BONG BÓNG TIN NHẮN (BUBBLES) --- */
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tin nhắn của BOT (Bên trái, màu trắng/xám) */
+.bot-message {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #333;
+    border-radius: 18px 18px 18px 4px; /* Bo góc đặc trưng */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+/* Tin nhắn của NGƯỜI DÙNG (Bên phải, màu chủ đạo) */
+.user-message {
+    align-self: flex-end;
+    background-color: #6f4e37; /* Màu Coffee */
+    color: white;
+    border-radius: 18px 18px 4px 18px; /* Bo góc đặc trưng */
+    box-shadow: 0 1px 2px rgba(111, 78, 55, 0.2);
+}
+
+/* --- INPUT AREA (VÙNG NHẬP LIỆU) --- */
+.chat-input-area {
+    padding: 10px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: none;
+    background: #f0f2f5; /* Màu nền input kiểu Facebook */
+    padding: 10px 15px;
+    border-radius: 20px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.chat-input-area input:focus {
+    background: #e4e6eb;
+}
+
+.btn-send {
+    background: transparent;
+    border: none;
+    color: #6f4e37;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-send:hover {
+    background-color: #f0f2f5;
+    color: #4e342e;
+}

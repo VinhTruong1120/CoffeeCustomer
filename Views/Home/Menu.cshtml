@@ -1,0 +1,128 @@
+﻿@* --- 1. SỬA MODEL CHO KHỚP VỚI CLASS CỦA BẠN --- *@
+@model List<Ban_Caffee.Models.SubCategory>
+
+@{
+    ViewData["Title"] = "Thực đơn & Khám phá";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="menu-hero">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-2 text-uppercase" style="letter-spacing: 4px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            THỰC ĐƠN
+        </h1>
+        <div style="width: 80px; height: 3px; background: #c59d5f; margin: 10px auto 20px;"></div>
+        <p class="fs-4 fw-light text-white-50">Tinh hoa Cafe Việt & Ẩm thực thượng hạng</p>
+    </div>
+</div>
+
+<div class="container-fluid px-0">
+    @{
+        int index = 0;
+
+        // --- 1. HÀM LẤY ẢNH (Giữ nguyên logic lấy ảnh Local) ---
+        string GetLocalImage(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "/img/image.jpg";
+            name = name.ToLower();
+
+            // Đồ uống
+            if (name.Contains("cà phê")) return "/img/cf_capu.jpg";
+            if (name.Contains("trà sữa")) return "/img/ts_matcha.jpg";
+            if (name.Contains("nước ép")) return "/img/ep_buoi.jpg";
+            if (name.Contains("sinh tố")) return "/img/st_dau.jpg";
+            if (name.Contains("đóng lon")) return "/img/lon_coca.jpg";
+
+            // Đồ ăn
+            if (name.Contains("bánh ngọt")) return "/img/banh_tira.jpg";
+            if (name.Contains("bánh mì")) return "/img/bm_burger.jpg";
+            if (name.Contains("khoai tây")) return "/img/ktc_ximuoi.jpg";
+            if (name.Contains("salad")) return "/img/salad_rau.jpg";
+
+            // Khác
+            if (name.Contains("nguyên liệu")) return "/img/nl_coffee.jpg";
+            if (name.Contains("dụng cụ")) return "/img/dc_ly.jpg";
+            if (name.Contains("khuyến mãi")) return "/img/km_banh.jpg";
+
+            return "/img/image.jpg";
+        }
+
+        // --- 2. HÀM MÔ TẢ (ĐÃ CẬP NHẬT: ĐẦY ĐỦ VÀ DÀI HƠN) ---
+        string GetDesc(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "Khám phá thế giới hương vị đa dạng và phong phú tại My Love Coffee.";
+            name = name.ToLower();
+
+            // --- NHÓM ĐỒ UỐNG ---
+            if (name.Contains("cà phê")) return "Sự hòa quyện tuyệt hảo giữa hạt Robusta đậm đà và Arabica thanh thơm. Được tuyển chọn từ những vùng nguyên liệu tốt nhất Tây Nguyên và rang xay theo bí quyết độc quyền để giữ trọn vẹn hương vị truyền thống Việt Nam trong từng giọt cà phê.";
+
+            if (name.Contains("trà sữa")) return "Vị trà chát nhẹ quyến rũ kết hợp cùng sữa béo ngậy và các loại trân châu dai giòn sần sật. Một lựa chọn ngọt ngào hoàn hảo để đánh thức năng lượng và mang lại niềm vui cho ngày làm việc của bạn.";
+
+            if (name.Contains("nước ép")) return "100% từ trái cây tươi được tuyển chọn kỹ lưỡng mỗi ngày. Không chỉ mang đến hương vị thanh mát tự nhiên mà còn cung cấp nguồn Vitamin dồi dào, giúp bạn thanh lọc cơ thể và duy trì vẻ đẹp tươi trẻ.";
+
+            if (name.Contains("sinh tố")) return "Sự kết hợp mịn màng, mát lạnh của trái cây nhiệt đới xay nhuyễn cùng sữa chua hoặc sữa tươi thượng hạng. Món giải nhiệt lý tưởng, sánh mịn thơm ngon, xua tan cái nóng oi ả của ngày hè.";
+
+            if (name.Contains("đóng lon")) return "Tiện lợi và sảng khoái tức thì với các loại nước giải khát, nước tăng lực và soda mát lạnh. Luôn sẵn sàng đồng hành cùng bạn trên mọi hành trình, mang lại sự tỉnh táo ngay lập tức.";
+
+            // --- NHÓM ĐỒ ĂN ---
+            if (name.Contains("bánh ngọt")) return "Những chiếc bánh được làm thủ công tỉ mỉ bởi các đầu bếp tài hoa. Với lớp cốt bánh mềm mịn, kem tươi béo nhẹ và độ ngọt vừa phải, đây là mảnh ghép hoàn hảo để thưởng thức cùng một tách cà phê nóng.";
+
+            if (name.Contains("bánh mì") || name.Contains("kẹp")) return "Vỏ bánh giòn rụm, nhân thịt nướng đậm đà kết hợp cùng các loại rau củ tươi xanh và sốt bơ đặc biệt. Một bữa ăn nhanh gọn nhưng vẫn đảm bảo đầy đủ dinh dưỡng và hương vị đậm chất Việt Nam.";
+
+            if (name.Contains("khoai tây")) return "Từng thanh khoai tây vàng ươm, được chiên giòn rụm bên ngoài nhưng vẫn giữ được độ mềm ẩm bên trong. Rắc thêm chút muối tiêu hoặc bột phô mai, đây là món ăn vặt khoái khẩu không thể thiếu trong các buổi tụ tập.";
+
+            if (name.Contains("salad")) return "Sự tươi mới đến từ các loại rau xanh Đà Lạt, cà chua bi mọng nước và các loại sốt trộn đặc biệt ít béo. Lựa chọn Healthy tuyệt vời giúp bạn cân bằng dinh dưỡng và giữ dáng hiệu quả.";
+
+            // --- NHÓM KHÁC ---
+            if (name.Contains("nguyên liệu")) return "Cung cấp các loại hạt cà phê nguyên chất, bột trà và syrup ngoại nhập chất lượng cao. Giúp bạn thỏa sức sáng tạo và tự tay pha chế những ly đồ uống chuẩn vị quán ngay tại gian bếp của mình.";
+
+            if (name.Contains("dụng cụ")) return "Các loại ly, ống hút, túi đựng và dụng cụ pha chế chuyên dụng dành cho Barista. Thiết kế đẹp mắt, bền bỉ và tiện dụng, giúp nâng tầm trải nghiệm thưởng thức đồ uống của bạn.";
+
+            if (name.Contains("khuyến mãi")) return "Đừng bỏ lỡ các chương trình ưu đãi hấp dẫn, các combo tiết kiệm và hàng ngàn quà tặng bất ngờ dành tri ân khách hàng. Theo dõi ngay để săn deal hời giá tốt nhất.";
+
+            return "Trải nghiệm ẩm thực tinh tế với thực đơn đa dạng, được chế biến từ những nguyên liệu tốt nhất.";
+        }
+    }
+
+    @foreach (var item in Model)
+    {
+        string bgClass = (index % 2 != 0) ? "bg-paper" : "bg-white";
+        string orderImg = (index % 2 == 0) ? "order-md-1" : "order-md-2";
+        string orderText = (index % 2 == 0) ? "order-md-2" : "order-md-1";
+
+        var catName = item.SubCategoryName;
+        var catId = item.SubCategoryId;
+
+        <section class="menu-section @bgClass">
+            <div class="container">
+                <div class="row align-items-center gx-5">
+
+                    <div class="col-md-6 mb-5 mb-md-0 @orderImg">
+                        <div class="menu-img-container">
+                            <img src="@GetLocalImage(catName)" alt="@catName" class="menu-img">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 @orderText text-center text-md-start menu-content">
+                        <h2 class="menu-title">@catName</h2>
+
+                        <div style="width: 50px; height: 3px; background: #c59d5f; margin: 0 auto 1.5rem auto;" class="d-md-none"></div>
+                        <div style="width: 50px; height: 3px; background: #c59d5f; margin: 0 0 1.5rem 0;" class="d-none d-md-block"></div>
+
+                        <p class="menu-desc">
+                            @GetDesc(catName)
+                        </p>
+
+                        <a href="@Url.Action("Index", "Home", new { maDm = catId })" class="btn-highlands">
+                            KHÁM PHÁ NGAY <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        index++;
+    }
+</div>

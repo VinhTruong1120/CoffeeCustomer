@@ -1,0 +1,57 @@
+[
+  {
+    "maDm": "DM00000001",
+    "tenDm": "Cà Phê",
+    "loaiDm": "Đồ uống"
+  },
+  {
+    "maDm": "DM00000002",
+    "tenDm": "Trà Sữa",
+    "loaiDm": "Đồ uống"
+  },
+  {
+    "maDm": "DM00000003",
+    "tenDm": "Nước Ép & Trà Trái Cây",
+    "loaiDm": "Đồ uống"
+  },
+  {
+    "maDm": "DM00000004",
+    "tenDm": "Sinh Tố",
+    "loaiDm": "Đồ uống"
+  },
+  {
+    "maDm": "DM00000009",
+    "tenDm": "Đồ Uống Khác",
+    "loaiDm": "Đồ uống"
+  },
+  {
+    "maDm": "DM00000005",
+    "tenDm": "Bánh Ngọt",
+    "loaiDm": "Đồ ăn"
+  },
+  {
+    "maDm": "DM00000006",
+    "tenDm": "Món Ăn Mặn (Sandwich/Burger)",
+    "loaiDm": "Đồ ăn"
+  },
+  {
+    "maDm": "DM00000007",
+    "tenDm": "Đồ Ăn Vặt (Khoai Tây)",
+    "loaiDm": "Đồ ăn"
+  },
+  {
+    "maDm": "DM00000008",
+    "tenDm": "Salad Healthy",
+    "loaiDm": "Đồ ăn"
+  },
+  {
+    "maDm": "DM00000010",
+    "tenDm": "Nguyên Liệu Pha Chế",
+    "loaiDm": "Sản phẩm khác"
+  },
+  {
+    "maDm": "DM00000011",
+    "tenDm": "Dụng Cụ",
+    "loaiDm": "Sản phẩm khác"
+  }
+]

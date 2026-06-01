@@ -1,0 +1,155 @@
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. Nền tổng thể (Căn giữa nội dung) --- */
+        .register-wrapper {
+            background-color: #f4f1ea; /* Màu kem nền của trang */
+            min-height: 100vh; /* Chiều cao full màn hình */
+            display: flex;
+            align-items: center; /* Căn giữa dọc */
+            justify-content: center; /* Căn giữa ngang */
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- 2. Thẻ Card chứa Form (Giống khung Login) --- */
+        .register-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 500px; /* Giới hạn chiều rộng */
+            padding: 40px;
+            border-radius: 10px; /* Bo góc giống form login */
+            /* Tạo bóng đổ mềm mại giống form login */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #6f4e37; /* Điểm nhấn viền trên */
+        }
+
+        /* --- 3. Tiêu đề --- */
+        .register-title {
+            color: #6f4e37;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* --- 4. Form Controls --- */
+        .form-label {
+            font-weight: 600;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: block; /* Đảm bảo label nằm dòng riêng */
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 15px; /* Khoảng cách giữa các ô */
+            background-color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box; /* Quan trọng để padding không làm vỡ khung */
+        }
+
+            .form-control:focus {
+                border-color: #6f4e37;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.1);
+            }
+
+        /* --- 5. Nút bấm (Giống hệt nút Đăng nhập) --- */
+        .btn-coffee {
+            background-color: #6f4e37; /* Màu nâu chủ đạo */
+            color: white;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            width: 100%; /* Full chiều rộng */
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+            .btn-coffee:hover {
+                background-color: #5a3e2b; /* Đậm hơn khi hover */
+            }
+
+        /* --- 6. Link Footer --- */
+        .register-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .login-link {
+            color: #6f4e37;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .login-link:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-wrapper">
+
+        <div class="register-card">
+
+            <h2 class="register-title">Đăng ký thành viên</h2>
+
+            <form action="/User/Register" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="Nhập địa chỉ email..." required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu..." required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Họ tên</label>
+                    <input type="text" name="fullname" class="form-control" placeholder="Nhập họ và tên..." required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">CCCD / CMND</label>
+                    <input type="text" name="cccd" class="form-control" placeholder="Nhập số CCCD..." />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số điện thoại</label>
+                    <input type="text" name="phone" class="form-control" placeholder="Nhập số điện thoại..." />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ</label>
+                    <input type="text" name="address" class="form-control" placeholder="Nhập địa chỉ nhận hàng..." />
+                </div>
+
+                <button type="submit" class="btn-coffee">Đăng ký ngay</button>
+
+                <div class="register-footer">
+                    Đã có tài khoản? <a href="/User/Login" class="login-link">Đăng nhập ngay</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</body>

@@ -1,0 +1,103 @@
+/* --- TRANG THÔNG TIN CÁ NHÂN (PROFILE) --- */
+
+/* 1. Khung thẻ Card chính */
+.card.shadow-sm {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden; /* Để bo góc header không bị che */
+    box-shadow: 0 10px 30px rgba(111, 78, 55, 0.15) !important; /* Bóng đổ màu nâu nhạt */
+    transition: transform 0.3s ease;
+}
+
+.card.shadow-sm:hover {
+    transform: translateY(-5px); /* Hiệu ứng nổi lên nhẹ khi di chuột */
+}
+
+/* 2. Header của Card (Thay màu xanh bằng màu Coffee) */
+.profile-header {
+    background: linear-gradient(135deg, #6f4e37 0%, #a67b5b 100%); /* Gradient nâu cà phê */
+    padding: 20px;
+    border-bottom: none;
+}
+
+.profile-header h4 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* 3. Ảnh đại diện (Avatar) */
+.card-body img.rounded-circle {
+    border: 5px solid #fff; /* Viền trắng dày */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    object-fit: cover;
+}
+
+.card-body img.rounded-circle:hover {
+    transform: scale(1.05) rotate(2deg); /* Phóng to nhẹ và xoay khi hover */
+    border-color: #f0e6dd; /* Đổi màu viền sang kem nhạt */
+}
+
+/* 4. Tên và Email dưới Avatar */
+.col-md-4 h5 {
+    color: #4a3b32;
+    margin-top: 15px;
+    font-size: 1.25rem;
+}
+
+/* 5. Các nút bấm (Chỉnh lại màu nút outline-primary cho hợp tông nâu) */
+.btn-outline-primary {
+    color: #6f4e37;
+    border-color: #6f4e37;
+}
+
+.btn-outline-primary:hover {
+    background-color: #6f4e37;
+    border-color: #6f4e37;
+    color: #fff;
+}
+
+/* 6. Phần thông tin chi tiết (Bên phải) */
+.card-title.text-primary {
+    color: #6f4e37 !important; /* Đổi màu tiêu đề con sang nâu */
+    border-bottom: 2px solid #eaddcf !important; /* Viền dưới màu kem */
+    font-weight: 700;
+}
+
+/* Các dòng thông tin (Row) */
+.card-body .row.mb-3 {
+    border-bottom: 1px dashed #eee; /* Đường kẻ mờ ngăn cách các dòng */
+    padding-bottom: 10px;
+    margin-bottom: 15px !important;
+}
+
+.card-body .row.mb-3:last-child {
+    border-bottom: none; /* Bỏ dòng kẻ ở mục cuối cùng */
+}
+
+/* Nhãn (Label) */
+.col-form-label {
+    color: #777;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Giá trị thông tin */
+.col-sm-8 span {
+    color: #333;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* Nếu dữ liệu là "Chưa cập nhật" thì cho màu xám nghiêng */
+.col-sm-8 span:contains("Chưa cập nhật") {
+    color: #999;
+    font-style: italic;
+}
+
+/* 7. Footer */
+.card-footer {
+    background-color: #fdfbf9; /* Màu nền kem rất nhạt */
+    border-top: 1px solid #f0e6dd;
+    padding: 15px 25px;
+}

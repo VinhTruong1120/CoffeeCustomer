@@ -1,0 +1,147 @@
+@model IEnumerable<Ban_Caffee.Models.Order>
+
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <style>
+        /* CSS Riêng cho trang Lịch sử (Style Coffee) */
+        
+        /* 1. Card bao quanh */
+        .history-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(111, 78, 55, 0.15);
+        }
+
+        /* 2. Header màu nâu */
+        .history-header {
+            background: linear-gradient(135deg, #6f4e37 0%, #a67b5b 100%);
+            padding: 20px;
+        }
+
+        /* 3. Bảng dữ liệu */
+        .table-hover tbody tr:hover {
+            background-color: #f9f5f2; /* Màu kem nhạt khi di chuột */
+        }
+        
+        .table thead th {
+            border-bottom: 2px solid #eaddcf;
+            color: #6f4e37;
+            font-weight: 700;
+        }
+
+        /* 4. Trạng thái (Badge) */
+        .badge-coffee-process { background-color: #e67e22; } /* Cam: Đang xử lý */
+        .badge-coffee-shipping { background-color: #3498db; } /* Xanh: Đang giao */
+        .badge-coffee-success { background-color: #27ae60; } /* Lá: Hoàn thành */
+        .badge-coffee-cancel { background-color: #c0392b; }  /* Đỏ: Hủy */
+
+        /* 5. Nút xem chi tiết */
+        .btn-outline-coffee {
+            color: #6f4e37;
+            border-color: #6f4e37;
+        }
+        .btn-outline-coffee:hover {
+            background-color: #6f4e37;
+            color: white;
+        }
+    </style>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            
+            @* --- KHỐI CHÍNH --- *@
+            <div class="card history-card">
+                <div class="card-header history-header text-white d-flex align-items-center">
+                    <h4 class="mb-0"><i class="bi bi-clock-history me-2"></i> Lịch Sử Đơn Hàng</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    @* TRƯỜNG HỢP 1: KHÔNG CÓ ĐƠN HÀNG *@
+                    @if (!Model.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-cart-x fs-1 text-muted" style="opacity: 0.5"></i>
+                            <h5 class="mt-3 text-muted">Bạn chưa có đơn hàng nào.</h5>
+                            <p class="mb-4">Hãy thưởng thức những ly cà phê tuyệt vời ngay hôm nay!</p>
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-primary" style="background-color: #6f4e37; border: none;">
+                                <i class="bi bi-cart-plus"></i> Mua sắm ngay
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        @* TRƯỜNG HỢP 2: CÓ ĐƠN HÀNG -> HIỆN BẢNG *@
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">Mã đơn</th>
+                                        <th scope="col">Ngày nhận</th>
+                                        <th scope="col">Trạng thái</th>
+                                        <th scope="col" class="text-end">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            @* 1. Mã đơn hàng *@
+                                            <td class="fw-bold text-dark">#@item.OrderId.Trim()</td>
+
+                                            @* 2. Ngày nhận hàng (Format ngày tháng năm) *@
+                                            <td>
+                                                <i class="bi bi-calendar3 text-muted me-1"></i>
+                                                @item.RecivingDate.ToString("dd/MM/yyyy")
+                                            </td>
+
+                                            @* 3. Trạng thái (Xử lý màu sắc dựa trên text trong DB) *@
+                                            <td>
+                                                @{
+                                                    string statusClass = "bg-secondary"; // Mặc định màu xám
+                                                    string s = item.Status?.Trim().ToLower() ?? "";
+
+                                                    if (s.Contains("tiếp nhận") || s.Contains("chờ")) 
+                                                        statusClass = "badge-coffee-process";
+                                                    else if (s.Contains("giao")) 
+                                                        statusClass = "badge-coffee-shipping";
+                                                    else if (s.Contains("hoàn thành") || s.Contains("xong")) 
+                                                        statusClass = "badge-coffee-success";
+                                                    else if (s.Contains("hủy")) 
+                                                        statusClass = "badge-coffee-cancel";
+                                                }
+                                                <span class="badge @statusClass rounded-pill">@item.Status</span>
+                                            </td>
+
+                                            @* 4. Nút xem chi tiết *@
+                                            <td class="text-end">
+                                                <a href="@Url.Action("Details", "Order", new { id = item.OrderId.Trim() })" 
+                                                   class="btn btn-sm btn-outline-coffee">
+                                                    Chi tiết <i class="bi bi-arrow-right-short"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+                
+                @* Footer của Card *@
+                <div class="card-footer bg-light text-end py-3">
+                    <a href="@Url.Action("Index", "Home")" class="text-decoration-none" style="color: #6f4e37;">
+                        <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

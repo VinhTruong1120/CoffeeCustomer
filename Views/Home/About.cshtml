@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Về chúng tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="about-hero">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3" style="text-shadow: 2px 2px 5px rgba(0,0,0,0.5);">CÂU CHUYỆN CỦA CHÚNG TÔI</h1>
+        <p class="lead fs-4">Hành trình mang hương vị cà phê Việt đến trái tim bạn</p>
+    </div>
+</div>
+
+<div class="container py-5 my-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="/img/cf_den.jpg"
+                 class="img-fluid rounded shadow-lg"
+                 style="width: 100%; height: 400px; object-fit: cover;"
+                 alt="Cà phê phin Việt Nam">
+        </div>
+
+        <div class="col-md-6 ps-md-5">
+            <h2 class="section-title text-start">NGUỒN GỐC</h2>
+            <h4 class="fw-bold mb-3" style="color: #4e342e;">Kết Tinh Từ Đất Mẹ</h4>
+            <p class="about-text text-justify">
+                <strong>My Love Coffee</strong> được thành lập với niềm tin mãnh liệt rằng cà phê Việt Nam xứng đáng được tôn vinh.
+                Bắt nguồn từ những đồi cà phê bạt ngàn vùng Tây Nguyên đầy nắng và gió, từng hạt cà phê của chúng tôi đều được
+                tuyển chọn thủ công tỉ mỉ.
+            </p>
+            <p class="about-text text-justify">
+                Chúng tôi không chỉ bán cà phê, chúng tôi gói ghém cả văn hóa, sự cần lao của người nông dân và
+                tình yêu quê hương vào trong từng tách cà phê đậm đà phục vụ bạn mỗi ngày.
+            </p>
+            <a href="@Url.Action("Index", "Home")" class="btn text-white fw-bold px-4 py-2 mt-3 btn-highlands" style="background-color: #d32f2f; border-radius: 30px;">
+                XEM THỰC ĐƠN NGAY
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="py-5" style="background-color: #fcfbf9;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">GIÁ TRỊ CỐT LÕI</h2>
+            <p class="text-muted fs-5">Điều gì làm nên sự khác biệt của My Love Coffee?</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bi bi-gem"></i>
+                    </div>
+                    <h5 class="fw-bold text-uppercase" style="color: #4e342e;">Chất Lượng Thượng Hạng</h5>
+                    <p class="text-muted mt-3">
+                        Cam kết sử dụng nguồn nguyên liệu sạch, rang xay theo quy trình chuẩn để giữ trọn hương vị nguyên bản.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h5 class="fw-bold text-uppercase" style="color: #4e342e;">Phục Vụ Từ Tâm</h5>
+                    <p class="text-muted mt-3">
+                        Mỗi khách hàng đến với My Love Coffee đều là một người bạn. Chúng tôi phục vụ bằng nụ cười và sự tận tụy.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5 class="fw-bold text-uppercase" style="color: #4e342e;">Gắn Kết Cộng Đồng</h5>
+                    <p class="text-muted mt-3">
+                        Không gian của chúng tôi là nơi những câu chuyện bắt đầu, nơi mọi khoảng cách được xóa nhòa bên ly cà phê.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 my-5">
+    <div class="row align-items-center flex-row-reverse">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="/img/cf_latte.jpg"
+                 class="img-fluid rounded shadow-lg"
+                 style="width: 100%; height: 400px; object-fit: cover;"
+                 alt="Không gian quán">
+        </div>
+
+        <div class="col-md-6 pe-md-5">
+            <h2 class="section-title text-start">SỨ MỆNH</h2>
+            <h4 class="fw-bold mb-3" style="color: #4e342e;">Lan Tỏa Cảm Hứng</h4>
+            <p class="about-text text-justify">
+                Tại <strong>My Love Coffee</strong>, sứ mệnh của chúng tôi đơn giản nhưng đầy ý nghĩa: Mang đến cho bạn một không gian
+                để sống chậm lại, thưởng thức những điều tinh túy nhất của cuộc sống.
+            </p>
+            <ul class="list-unstyled mt-4 fs-5">
+                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> 100% Cà phê nguyên chất</li>
+                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> Không gian ấm cúng, hiện đại</li>
+                <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> Giá cả hợp lý cho mọi người</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <div class="container">
+        <h2 class="fw-bold mb-3 display-5">SẴN SÀNG TRẢI NGHIỆM?</h2>
+        <p class="mb-4 fs-4 fw-light">Hãy đến và cảm nhận sự khác biệt tại My Love Coffee ngay hôm nay.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-light fw-bold px-5 py-3 rounded-pill text-uppercase shadow">Đặt Món Ngay</a>
+            <a href="#" class="btn btn-outline-light fw-bold px-5 py-3 rounded-pill text-uppercase">Tìm Cửa Hàng</a>
+        </div>
+    </div>
+</div>
